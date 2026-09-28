@@ -1,18 +1,7 @@
 import React, { useEffect } from 'react';
-import { HashRouter as Router } from 'react-router-dom';
-import Navbar from './components/Navbar/Navbar';
-import Hero from './components/Hero/Hero';
-import About from './components/About/About';
-import Education from './components/Education/Education';
-import Skills from './components/Skills/Skills';
-import Experience from './components/Experience/Experience';
-import Projects from './components/Projects/Projects';
-import Achievements from './components/Achievements/Achievements';
-import Contact from './components/Contact/Contact';
-import Footer from './components/Footer/Footer';
-import FloatingIcons from './components/FloatingIcons/FloatingIcons';
-import ParticlesBackground from './components/ParticlesBackground/ParticlesBackground';
+import HighCapacitySystem from './components/HighCapacityForm/HighCapacitySystem';
 import CustomCursor from './components/CustomCursor/CustomCursor';
+import ParticlesBackground from './components/ParticlesBackground/ParticlesBackground';
 import styles from './App.module.css';
 
 export default function App() {
@@ -29,40 +18,22 @@ export default function App() {
   }, []);
 
   return (
-    <Router>
-      <div className={styles.appWrapper}>
-        {/* Animated Custom Cursor */}
-        <CustomCursor />
+    <div className={styles.appWrapper} style={{ minHeight: '100vh', background: '#090d16' }}>
+      {/* Animated Custom Cursor */}
+      <CustomCursor />
 
-        {/* Mouse spotlight overlay layer */}
-        <div className={styles.mouseSpotlight}></div>
+      {/* Mouse spotlight overlay layer */}
+      <div className={styles.mouseSpotlight}></div>
 
-        {/* Interactive canvas particle background and custom overlay patterns */}
-        <ParticlesBackground />
-        
-        <div className={styles.gridOverlay}></div>
-        <div className={`${styles.glowOrb} ${styles.glowOrb1}`}></div>
-        <div className={`${styles.glowOrb} ${styles.glowOrb2}`}></div>
-        <div className={`${styles.glowOrb} ${styles.glowOrb3}`}></div>
+      {/* Particle Background */}
+      <ParticlesBackground />
 
-        {/* Global Page Layout elements */}
-        <Navbar />
-        
-        <main style={{ position: 'relative', zIndex: 2 }}>
-          <Hero />
-          <About />
-          <Education />
-          <Skills />
-          <Experience />
-          <Projects />
-          <Achievements />
-          <Contact />
-        </main>
-        
-        <Footer />
-        <FloatingIcons />
+      <div className={styles.gridOverlay}></div>
+
+      {/* High Capacity Form Processing Engine */}
+      <div style={{ position: 'relative', zIndex: 10 }}>
+        <HighCapacitySystem />
       </div>
-    </Router>
+    </div>
   );
 }
-

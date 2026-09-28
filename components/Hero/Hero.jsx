@@ -60,10 +60,6 @@ export default function Hero() {
         >
           {/* Hero text contents */}
           <div className={styles.heroContent}>
-            <motion.span className={styles.greeting} variants={itemVariants}>
-              Welcome to my portfolio
-            </motion.span>
-            
             <motion.h1 className={styles.name} variants={itemVariants}>
               Hi, I'm <span className="gradient-text">Shreyas Suresh Bhor</span>
             </motion.h1>
@@ -89,7 +85,7 @@ export default function Hero() {
                 onClick={(e) => handleCtaClick(e, 'contact')} 
                 className="btn btn-secondary"
               >
-                Hire Me <FiMessageSquare />
+                Meeting Now <FiMessageSquare />
               </a>
             </motion.div>
           </div>
