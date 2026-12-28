@@ -1,56 +1,47 @@
 import React, { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
-import { FiSun, FiMoon, FiChevronDown } from 'react-icons/fi';
+import { FiChevronDown } from 'react-icons/fi';
 import { FaPalette } from 'react-icons/fa';
+import { profile } from '../../data/profile';
 import styles from './Navbar.module.css';
 
 const navItems = [
   { label: 'Home', path: '#home' },
   { label: 'About', path: '#about' },
-  { label: 'Education', path: '#education' },
   { label: 'Skills', path: '#skills' },
-  { label: 'Experience', path: '#experience' },
   { label: 'Projects', path: '#projects' },
-  { label: 'Achievements', path: '#achievements' },
+  { label: 'Education', path: '#education' },
+  { label: 'Experience', path: '#experience' },
   { label: 'Contact', path: '#contact' },
 ];
 
-export const themesList = [
-  { id: 'dark', label: 'Premium Dark', colors: ['#8B5CF6', '#3B82F6', '#06B6D4'] },
-  { id: 'light', label: 'Light Mode', colors: ['#7c3aed', '#2563eb', '#0891b2'] },
+const themesList = [
+  { id: 'dark', label: 'Obsidian Dark', colors: ['#8B5CF6', '#3B82F6', '#06B6D4'] },
+  { id: 'light', label: 'Clean Light', colors: ['#7c3aed', '#2563eb', '#0891b2'] },
   { id: 'emerald', label: 'Emerald Mint', colors: ['#059669', '#10B981', '#34D399'] },
   { id: 'sunset', label: 'Golden Sunset', colors: ['#D97706', '#F59E0B', '#FBBF24'] },
   { id: 'synthwave', label: 'Synthwave Neon', colors: ['#8B5CF6', '#EC4899', '#F43F5E'] },
-  { id: 'cyberpunk', label: 'Cyberpunk Indigo', colors: ['#2563EB', '#0EA5E9', '#06B6D4'] },
+  { id: 'cyberpunk', label: 'Cyberpunk Blue', colors: ['#2563EB', '#0EA5E9', '#06B6D4'] },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [theme, setTheme] = useState('dark');
+  const [theme, setTheme] = useState(() => localStorage.getItem('portfolio-theme') || 'dark');
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [activeHash, setActiveHash] = useState('#home');
-  const location = useLocation();
 
-  // Scroll detection to shrink navbar
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      setScrolled(window.scrollY > 40);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Theme setting
   useEffect(() => {
-    const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
-    setTheme(savedTheme);
-    document.documentElement.setAttribute('data-theme', savedTheme);
-  }, []);
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
 
   const selectTheme = (themeId) => {
     setTheme(themeId);
@@ -59,48 +50,57 @@ export default function Navbar() {
     setDropdownOpen(false);
   };
 
-  // Handle click outside to close dropdown
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (dropdownOpen && !e.target.closest(`.${styles.themeSelectorContainer}`)) {
         setDropdownOpen(false);
       }
     };
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setDropdownOpen(false);
+        setMobileMenuOpen(false);
+      }
+    };
     document.addEventListener('click', handleClickOutside);
-    return () => document.removeEventListener('click', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('click', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, [dropdownOpen]);
 
-  // Intersection Observer to update active nav link on scroll
+  // Prevent body scroll when mobile drawer is open
+  useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileMenuOpen]);
+
   useEffect(() => {
     const observerOptions = {
       root: null,
-      rootMargin: '-40% 0px -50% 0px', // Trigger when section occupies the middle portion
+      rootMargin: '-35% 0px -55% 0px',
       threshold: 0,
     };
 
-    const handleIntersection = (entries) => {
+    const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           setActiveHash(`#${entry.target.id}`);
         }
       });
-    };
+    }, observerOptions);
 
-    const observer = new IntersectionObserver(handleIntersection, observerOptions);
+    const sections = navItems
+      .map((item) => document.getElementById(item.path.slice(1)))
+      .filter(Boolean);
 
-    const sections = navItems.map(item => document.getElementById(item.path.slice(1)));
-    sections.forEach(section => {
-      if (section) observer.observe(section);
-    });
-
-    return () => {
-      sections.forEach(section => {
-        if (section) observer.unobserve(section);
-      });
-    };
+    sections.forEach((section) => observer.observe(section));
+    return () => sections.forEach((section) => observer.unobserve(section));
   }, []);
 
-  // Handle nav link click
   const handleNavLinkClick = (e, path) => {
     e.preventDefault();
     setMobileMenuOpen(false);
@@ -108,54 +108,65 @@ export default function Navbar() {
     const targetElement = document.getElementById(path.slice(1));
     if (targetElement) {
       targetElement.scrollIntoView({ behavior: 'smooth' });
-      // Update hash in URL
-      window.history.pushState(null, '', path);
+      window.history.replaceState(null, '', path);
     }
   };
 
   return (
     <header className={`${styles.navbar} ${scrolled ? styles.navbarScrolled : ''}`}>
       <div className={styles.navContainer}>
-        {/* Logo */}
-        <a href="#home" onClick={(e) => handleNavLinkClick(e, '#home')} className={styles.logo}>
-          Shreyas<span className={styles.logoDot}>.</span>
+        <a
+          href="#home"
+          onClick={(e) => handleNavLinkClick(e, '#home')}
+          className={styles.logo}
+          aria-label={`${profile.fullName} Home`}
+        >
+          <span className={styles.logoBadge}>{profile.initials}</span>
+          <span>
+            {profile.brandLogo}
+            <span className={styles.logoDot}>.</span>
+          </span>
         </a>
 
-        {/* Desktop Navigation Links */}
-        <ul className={styles.navLinks}>
-          {navItems.map((item) => (
-            <li key={item.path}>
-              <a
-                href={item.path}
-                onClick={(e) => handleNavLinkClick(e, item.path)}
-                className={`${styles.navLink} ${
-                  activeHash === item.path ? styles.navLinkActive : ''
-                }`}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <nav aria-label="Primary Navigation">
+          <ul className={styles.navLinks}>
+            {navItems.map((item) => (
+              <li key={item.path}>
+                <a
+                  href={item.path}
+                  onClick={(e) => handleNavLinkClick(e, item.path)}
+                  className={`${styles.navLink} ${
+                    activeHash === item.path ? styles.navLinkActive : ''
+                  }`}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-        {/* Controls: Theme selector & hamburger */}
         <div className={styles.controls}>
           <div className={styles.themeSelectorContainer}>
             <button
-              onClick={() => setDropdownOpen(!dropdownOpen)}
+              onClick={() => setDropdownOpen((prev) => !prev)}
               className={styles.themeSelectorBtn}
-              aria-label="Select Theme"
+              aria-label="Select color theme"
+              aria-expanded={dropdownOpen}
               title="Change Theme Palette"
             >
               <FaPalette />
-              <FiChevronDown className={`${styles.chevron} ${dropdownOpen ? styles.chevronOpen : ''}`} />
+              <FiChevronDown
+                className={`${styles.chevron} ${dropdownOpen ? styles.chevronOpen : ''}`}
+              />
             </button>
 
             {dropdownOpen && (
-              <div className={`${styles.themeDropdown} glass-card`}>
+              <div className={`${styles.themeDropdown} glass-card`} role="menu">
                 {themesList.map((item) => (
                   <button
                     key={item.id}
+                    role="menuitem"
                     className={`${styles.themeDropdownItem} ${
                       theme === item.id ? styles.themeDropdownItemActive : ''
                     }`}
@@ -179,8 +190,9 @@ export default function Navbar() {
 
           <button
             className={`${styles.hamburger} ${mobileMenuOpen ? styles.hamburgerActive : ''}`}
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle Menu"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label="Toggle Navigation Menu"
+            aria-expanded={mobileMenuOpen}
           >
             <span></span>
             <span></span>
@@ -188,8 +200,19 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Mobile Navigation Menu */}
-        <ul className={`${styles.mobileMenu} ${mobileMenuOpen ? styles.mobileMenuActive : ''}`}>
+        {/* Mobile menu backdrop */}
+        {mobileMenuOpen && (
+          <div
+            className={styles.mobileBackdrop}
+            onClick={() => setMobileMenuOpen(false)}
+            aria-hidden="true"
+          />
+        )}
+
+        <ul
+          className={`${styles.mobileMenu} ${mobileMenuOpen ? styles.mobileMenuActive : ''}`}
+          aria-hidden={!mobileMenuOpen}
+        >
           {navItems.map((item) => (
             <li key={item.path}>
               <a

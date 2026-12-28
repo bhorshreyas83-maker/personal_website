@@ -1,105 +1,135 @@
-import { 
-  FaHtml5, 
-  FaCss3Alt, 
-  FaReact, 
-  FaNodeJs, 
+import {
+  FaHtml5,
+  FaCss3Alt,
+  FaNodeJs,
   FaGithub,
-  FaGitlab
+  FaGitlab,
 } from 'react-icons/fa';
-import { 
-  SiJavascript, 
-  SiMysql,
+import {
   SiBootstrap,
+  SiJavascript,
+  SiMysql,
+  SiDart,
   SiFlutter,
-  SiDart
+  SiFirebase,
+  SiSupabase,
 } from 'react-icons/si';
 
 export const skills = [
-  // Frontend Development
   {
-    name: 'HTML5',
-    category: 'Frontend Development',
+    name: 'HTML',
+    category: 'Frontend',
+    level: 'Advanced',
     percentage: 95,
     icon: FaHtml5,
-    color: '#e34f26'
+    color: '#E34F26',
+    summary: 'Semantic markup, accessibility & SEO structure',
   },
   {
-    name: 'CSS3',
-    category: 'Frontend Development',
+    name: 'CSS',
+    category: 'Frontend',
+    level: 'Advanced',
     percentage: 90,
     icon: FaCss3Alt,
-    color: '#1572b6'
+    color: '#2965F1',
+    summary: 'Flexbox, Grid, animations & responsive glass UI',
   },
   {
     name: 'Bootstrap',
-    category: 'Frontend Development',
-    percentage: 85,
+    category: 'Frontend',
+    level: 'Proficient',
+    percentage: 86,
     icon: SiBootstrap,
-    color: '#7952b3'
+    color: '#7952B3',
+    summary: 'Fast mobile-first grids, utilities & components',
   },
   {
     name: 'JavaScript',
-    category: 'Frontend Development',
-    percentage: 92,
-    icon: SiJavascript,
-    color: '#f7df1e'
-  },
-  {
-    name: 'React.js',
-    category: 'Frontend Development',
+    category: 'Frontend',
+    level: 'Proficient',
     percentage: 88,
-    icon: FaReact,
-    color: '#61dafb'
+    icon: SiJavascript,
+    color: '#F7DF1E',
+    summary: 'ES6+, DOM manipulation, async APIs & logic',
   },
   {
-    name: 'Flutter',
-    category: 'Frontend Development',
-    percentage: 85,
-    icon: SiFlutter,
-    color: '#02569B'
+    name: 'Node.js',
+    category: 'Backend & Database',
+    level: 'Intermediate',
+    percentage: 78,
+    icon: FaNodeJs,
+    color: '#3C873A',
+    summary: 'Express APIs, middleware & backend services',
+  },
+  {
+    name: 'MySQL',
+    category: 'Backend & Database',
+    level: 'Intermediate',
+    percentage: 78,
+    icon: SiMysql,
+    color: '#4479A1',
+    summary: 'Relational schemas, SQL queries & joins',
   },
   {
     name: 'Dart',
-    category: 'Frontend Development',
-    percentage: 80,
+    category: 'App Development',
+    level: 'Proficient',
+    percentage: 82,
     icon: SiDart,
-    color: '#0175C2'
+    color: '#0175C2',
+    summary: 'OOP, async/await, null safety & app logic',
   },
-
-  // Backend Development
   {
-    name: 'Node.js',
-    category: 'Backend Development',
-    percentage: 80,
-    icon: FaNodeJs,
-    color: '#339933'
+    name: 'Flutter',
+    category: 'App Development',
+    level: 'Proficient',
+    percentage: 85,
+    icon: SiFlutter,
+    color: '#38BDF8',
+    summary: 'Cross-platform Android/iOS UI & animations',
   },
-
-  // Database
-  {
-    name: 'MySQL',
-    category: 'Database',
-    percentage: 78,
-    icon: SiMysql,
-    color: '#4479a1'
-  },
-
-  // Version Control
   {
     name: 'GitHub',
-    category: 'Version Control',
-    percentage: 87,
+    category: 'Tools & Cloud',
+    level: 'Proficient',
+    percentage: 88,
     icon: FaGithub,
-    color: '#ffffff'
+    color: '#F8FAFC',
+    summary: 'Repositories, pull requests & collaboration',
   },
   {
     name: 'GitLab',
-    category: 'Version Control',
-    percentage: 85,
+    category: 'Tools & Cloud',
+    level: 'Proficient',
+    percentage: 82,
     icon: FaGitlab,
-    color: '#fc6d26'
-  }
+    color: '#FC6D26',
+    summary: 'Git workflows, branching & project tracking',
+  },
+  {
+    name: 'Firebase',
+    category: 'Tools & Cloud',
+    level: 'Proficient',
+    percentage: 80,
+    icon: SiFirebase,
+    color: '#FFCA28',
+    summary: 'Auth, Cloud Firestore, Realtime DB & hosting',
+  },
+  {
+    name: 'Supabase',
+    category: 'Tools & Cloud',
+    level: 'Intermediate',
+    percentage: 75,
+    icon: SiSupabase,
+    color: '#3ECF8E',
+    summary: 'PostgreSQL backend, Auth & real-time APIs',
+  },
 ];
 
-export const skillCategories = ['All', 'Frontend Development', 'Backend Development', 'Database', 'Version Control'];
-
+export const skillCategories = [
+  'All',
+  'Frontend',
+  'App Development',
+  'Backend & Database',
+  'Tools & Cloud',
+];

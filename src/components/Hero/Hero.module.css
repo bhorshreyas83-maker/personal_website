@@ -5,14 +5,14 @@
   justify-content: center;
   position: relative;
   z-index: 2;
-  padding-top: 100px;
+  padding: 112px 0 60px;
 }
 
 .heroContainer {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-columns: 1.25fr 0.85fr;
   align-items: center;
-  gap: 48px;
+  gap: 56px;
   width: 100%;
 }
 
@@ -23,53 +23,195 @@
   text-align: left;
 }
 
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  color: #34d399;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: 22px;
+}
+
+[data-theme="light"] .statusBadge {
+  color: #059669;
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+  animation: pulseStatus 2s infinite;
+}
+
+@keyframes pulseStatus {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
 .greeting {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--accent-cyan);
-  text-transform: uppercase;
-  letter-spacing: 2.5px;
-  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  letter-spacing: 0.04em;
 }
 
 .name {
-  font-size: 4.2rem;
-  font-weight: 900;
-  line-height: 1.1;
-  letter-spacing: -2px;
+  font-size: clamp(2.5rem, 5vw, 4.15rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
   margin-bottom: 16px;
 }
 
 .tagline {
-  font-size: 2.2rem;
-  font-weight: 800;
-  color: var(--text-secondary);
-  margin-bottom: 24px;
+  font-size: clamp(1.35rem, 2.8vw, 2.05rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 22px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   font-family: var(--font-heading);
+  min-height: 2.5rem;
+}
+
+.taglinePrefix {
+  color: var(--text-secondary);
+  font-weight: 600;
 }
 
 .intro {
-  font-size: 1.12rem;
-  line-height: 1.8;
+  font-size: 1.06rem;
+  line-height: 1.75;
   color: var(--text-secondary);
-  max-width: 620px;
-  margin-bottom: 36px;
+  max-width: 600px;
+  margin-bottom: 32px;
 }
 
 .ctaButtons {
   display: flex;
-  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 34px;
 }
 
-/* Photo details */
+.textLinkBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--accent-cyan);
+  padding: 10px 8px;
+  transition: var(--transition-smooth);
+}
+
+.textLinkBtn:hover {
+  transform: translateX(4px);
+  color: var(--text-primary);
+}
+
+.heroBottomRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px;
+  width: 100%;
+  padding-top: 24px;
+  border-top: 1px solid var(--glass-border);
+}
+
+.socialRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.socialIcon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  transition: var(--transition-bounce);
+}
+
+.socialIcon:hover {
+  color: #ffffff;
+  background: var(--accent-gradient);
+  border-color: transparent;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px var(--accent-glow);
+}
+
+.metricsStrip {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.metricItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.metricValue {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.metricLabel {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* Portrait visual */
 .heroImageWrapper {
   display: flex;
   justify-content: center;
   align-items: center;
   position: relative;
+  min-height: 380px;
+}
+
+.imageAura {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.38) 0%, rgba(56, 189, 248, 0.14) 55%, transparent 75%);
+  filter: blur(28px);
+  pointer-events: none;
 }
 
 .imageFrame {
@@ -79,61 +221,86 @@
   border-radius: 50%;
   padding: 6px;
   background: var(--accent-gradient);
-  box-shadow: 0 0 35px rgba(139, 92, 246, 0.3);
+  box-shadow: 0 0 50px rgba(139, 92, 246, 0.35);
   animation: floatImage 6s infinite ease-in-out;
+  z-index: 2;
 }
 
 .imageFrameInner {
+  position: relative;
   width: 100%;
   height: 100%;
   border-radius: 50%;
   overflow: hidden;
-  border: 4px solid var(--bg-primary);
+  border: 5px solid var(--bg-primary);
   background: var(--bg-secondary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+}
+
+.imageFrame {
+  cursor: pointer;
 }
 
 .profileImage {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 18%;
-  transition: transform 0.5s ease;
+  object-position: center center;
 }
 
-.profileImage:hover {
-  transform: scale(1.08);
-}
-
-/* Background animated glow rings */
 .ring {
   position: absolute;
   border-radius: 50%;
-  border: 1.5px dashed rgba(255, 255, 255, 0.08);
+  border: 1.5px dashed rgba(148, 163, 184, 0.18);
   pointer-events: none;
 }
 
 [data-theme="light"] .ring {
-  border-color: rgba(0, 0, 0, 0.04);
+  border-color: rgba(15, 23, 42, 0.1);
 }
 
 .ring1 {
-  width: 390px;
-  height: 390px;
-  animation: rotateRing 50s linear infinite;
+  width: 388px;
+  height: 388px;
+  animation: rotateRing 48s linear infinite;
 }
 
 .ring2 {
-  width: 460px;
-  height: 460px;
-  animation: rotateRing 70s linear infinite reverse;
+  width: 452px;
+  height: 452px;
+  animation: rotateRing 68s linear infinite reverse;
+}
+
+.scrollCue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 38px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: var(--transition-smooth);
+}
+
+.scrollCue:hover {
+  color: var(--accent-cyan);
+}
+
+.scrollArrow {
+  animation: bounceArrow 1.8s infinite ease-in-out;
+}
+
+@keyframes bounceArrow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
 }
 
 @keyframes floatImage {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-16px); }
+  50% { transform: translateY(-14px); }
 }
 
 @keyframes rotateRing {
@@ -141,59 +308,63 @@
   to { transform: rotate(360deg); }
 }
 
-/* Responsive configurations */
-@media (max-width: 1024px) {
-  .name {
-    font-size: 3.4rem;
-  }
-  .tagline {
-    font-size: 1.8rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .heroSection {
-    padding-top: 120px;
-  }
+@media (max-width: 960px) {
   .heroContainer {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 44px;
+    text-align: center;
   }
   .heroContent {
     align-items: center;
     text-align: center;
   }
-  .name {
-    font-size: 3rem;
+  .tagline {
+    justify-content: center;
   }
   .ctaButtons {
     justify-content: center;
+  }
+  .heroBottomRow {
+    justify-content: center;
+  }
+  .scrollCue {
+    display: flex;
+    justify-content: center;
     width: 100%;
-  }
-  .imageFrame {
-    width: 270px;
-    height: 270px;
-  }
-  .ring1 {
-    width: 320px;
-    height: 320px;
-  }
-  .ring2 {
-    width: 370px;
-    height: 370px;
   }
 }
 
-@media (max-width: 480px) {
-  .name {
-    font-size: 2.4rem;
+@media (max-width: 520px) {
+  .heroSection {
+    padding-top: 100px;
   }
-  .tagline {
-    font-size: 1.5rem;
+  .imageFrame {
+    width: 248px;
+    height: 248px;
+  }
+  .imageAura {
+    width: 260px;
+    height: 260px;
+  }
+  .ring1 {
+    width: 300px;
+    height: 300px;
+  }
+  .ring2 {
+    width: 344px;
+    height: 344px;
+  }
+  .heroImageWrapper {
+    min-height: 310px;
   }
   .ctaButtons {
     flex-direction: column;
-    gap: 12px;
     width: 100%;
+  }
+  .ctaButtons .btn {
+    width: 100%;
+  }
+  .metricsStrip {
+    gap: 18px;
   }
 }
