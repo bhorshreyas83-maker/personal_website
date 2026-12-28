@@ -1,52 +1,57 @@
 import React, { useState, useEffect } from 'react';
 
-export default function TypedText({ 
-  strings = [], 
-  typeSpeed = 80, 
-  backSpeed = 40, 
-  backDelay = 1500 
+export default function TypedText({
+  strings = [],
+  typeSpeed = 75,
+  backSpeed = 40,
+  backDelay = 1600,
 }) {
-  const [loopNum, setLoopNum] = useState(0);
+  const [stringIndex, setStringIndex] = useState(0);
+  const [displayedText, setDisplayedText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
-  const [text, setText] = useState('');
-  const [delta, setDelta] = useState(typeSpeed);
 
   useEffect(() => {
-    if (strings.length === 0) return;
+    if (!strings.length) return;
 
-    let ticker = setInterval(() => {
-      tick();
-    }, delta);
+    const currentFullText = strings[stringIndex % strings.length];
+    let delay = isDeleting ? backSpeed : typeSpeed;
 
-    return () => { clearInterval(ticker); };
-  }, [text, delta, isDeleting, loopNum]);
-
-  const tick = () => {
-    let i = loopNum % strings.length;
-    let fullText = strings[i];
-    let updatedText = isDeleting 
-      ? fullText.substring(0, text.length - 1) 
-      : fullText.substring(0, text.length + 1);
-
-    setText(updatedText);
-
-    if (isDeleting) {
-      setDelta(backSpeed);
+    if (!isDeleting && displayedText === currentFullText) {
+      delay = backDelay;
+    } else if (isDeleting && displayedText === '') {
+      delay = 350;
     }
 
-    if (!isDeleting && updatedText === fullText) {
-      setIsDeleting(true);
-      setDelta(backDelay); // Pause before starting deletion
-    } else if (isDeleting && updatedText === '') {
-      setIsDeleting(false);
-      setLoopNum(loopNum + 1);
-      setDelta(typeSpeed);
-    }
-  };
+    const timeout = setTimeout(() => {
+      if (!isDeleting && displayedText === currentFullText) {
+        setIsDeleting(true);
+      } else if (isDeleting && displayedText === '') {
+        setIsDeleting(false);
+        setStringIndex((prev) => (prev + 1) % strings.length);
+      } else {
+        setDisplayedText((prev) =>
+          isDeleting
+            ? currentFullText.substring(0, prev.length - 1)
+            : currentFullText.substring(0, prev.length + 1)
+        );
+      }
+    }, delay);
+
+    return () => clearTimeout(timeout);
+  }, [displayedText, isDeleting, stringIndex, strings, typeSpeed, backSpeed, backDelay]);
 
   return (
-    <span style={{ borderRight: '2px solid var(--accent-cyan)', paddingRight: '4px', animation: 'blink 0.75s step-end infinite' }}>
-      {text}
+    <span
+      style={{
+        borderRight: '3px solid var(--accent-cyan)',
+        paddingRight: '6px',
+        animation: 'blink 0.85s step-end infinite',
+        minHeight: '1.2em',
+        display: 'inline-block',
+      }}
+      aria-live="polite"
+    >
+      {displayedText}
     </span>
   );
 }

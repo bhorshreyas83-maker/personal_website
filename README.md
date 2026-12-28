@@ -1,16 +1,73 @@
-# React + Vite
+# Shreyas Suresh Bhor — Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive, dark-themed developer portfolio built with **React + Vite**, **Framer Motion**, and an optional **Express + Nodemailer** secure contact API.
 
-Currently, two official plugins are available:
+## Highlights
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Modern Dark Obsidian UI** with gradients, glassmorphism cards, subtle ambient glow orbs, interactive particles, and **6 selectable color themes**
+- **Typing Hero Animation** (`Flutter Developer | BCA Student | App Developer | Software Developer`)
+- **All 10 Core Skills** with brand icons, proficiency badges, animated progress bars, and category filter tabs:
+  - Flutter, Dart, Firebase, HTML, CSS, JavaScript, C Programming, Java, Responsive Web Design, Git & GitHub
+  - Plus React.js, Node.js, and MySQL preserved from the original portfolio
+- **Filterable Projects** with GitHub links, status/featured badges, lazy-loaded images, and upcoming Flutter showcase card
+- **Secure Contact Form** with full validation, honeypot spam trap, rate limiting, loading animation, inline error states, and success screen
+- **Downloadable PDF Resume** (`public/resume.pdf`)
+- **Extra Polish**: Top scroll progress bar, circular-progress Back-to-Top button, WhatsApp quick chat, multi-column footer, SEO meta tags + JSON-LD structured data, reduced-motion support
 
-## React Compiler
+## Easy Editing
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+All personal information is centralized in `data/`:
 
-## Expanding the ESLint configuration
+- [data/profile.js](data/profile.js) — Name, intro, typing strings, stats, objectives, education, experience, achievements, and goals
+- [data/skills.js](data/skills.js) — Skills, categories, icons, colors, summaries, and percentages
+- [data/projects.js](data/projects.js) — Project cards, tags, images, GitHub URLs, and live demo URLs
+- [data/socialLinks.js](data/socialLinks.js) — Email, phone, WhatsApp, GitHub, LinkedIn, and **Instagram** URL (replace the Instagram placeholder with your profile URL)
+- `public/resume.pdf` — Replace anytime with your updated CV PDF
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Running Locally
+
+```bash
+npm install
+npm run dev
+```
+
+For production builds:
+
+```bash
+npm run build
+npm run preview
+npm run lint
+```
+
+## Contact Form Email Setup (No Exposed Secrets)
+
+Copy `.env.example` to `.env` (never commit `.env` to GitHub). Two secure options are supported:
+
+### Option 1: EmailJS (Best for Static Hosting — Vercel, Netlify, GitHub Pages)
+Set only your **public** EmailJS identifiers in `.env`:
+```env
+VITE_EMAILJS_SERVICE_ID=your_service_id
+VITE_EMAILJS_TEMPLATE_ID=your_template_id
+VITE_EMAILJS_PUBLIC_KEY=your_public_key
+```
+
+### Option 2: Express + Nodemailer Backend (`npm run server`)
+Private SMTP credentials stay strictly server-side inside `.env`:
+```env
+PORT=5000
+ALLOWED_ORIGINS=http://localhost:5173
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=465
+SMTP_SECURE=true
+SMTP_USER=your-email@gmail.com
+SMTP_PASS=your-16-char-google-app-password
+SMTP_FROM=your-email@gmail.com
+CONTACT_RECEIVER_EMAIL=bhorshreyas83@gmail.com
+```
+Start the backend with:
+```bash
+npm run server
+```
+Health check: `GET http://localhost:5000/api/contact/health`
+
+> If neither EmailJS nor the backend SMTP server is configured, the contact form attempts the FormSubmit AJAX fallback using `VITE_FORMSUBMIT_EMAIL` (requires a one-time inbox confirmation click in your email).
