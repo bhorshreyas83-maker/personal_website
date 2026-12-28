@@ -141,45 +141,52 @@ export async function sendContactMessage(payload) {
     };
   }
 
-  // 3. Express + Nodemailer backend (quick check so offline dev falls through fast)
-  try {
-    const response = await fetchWithTimeout(
-      contactApiUrl,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload),
-      },
-      1200
-    );
+  // 3. Express + Nodemailer backend (only check when running locally or VITE_CONTACT_API_URL is configured)
+  const isLocalHost =
+    typeof window !== 'undefined' &&
+    /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname);
 
-    const contentType = response.headers.get('content-type') || '';
-    if (contentType.includes('application/json')) {
-      const data = await response.json();
-      if (response.ok && data.success) {
-        return {
-          success: true,
-          mode: 'api',
-          provider: 'backend',
-          ...links,
-          message:
-            data.message || `Your message has been delivered directly to ${links.to}!`,
-        };
+  if (isLocalHost || import.meta.env.VITE_CONTACT_API_URL) {
+    try {
+      const response = await fetchWithTimeout(
+        contactApiUrl,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+        },
+        1200
+      );
+
+      const contentType = response.headers.get('content-type') || '';
+      if (contentType.includes('application/json')) {
+        const data = await response.json();
+        if (response.ok && data.success) {
+          return {
+            success: true,
+            mode: 'api',
+            provider: 'backend',
+            ...links,
+            message:
+              data.message || `Your message has been delivered directly to ${links.to}!`,
+          };
+        }
+        if (response.status === 400 || response.status === 429) {
+          const err = new Error(data.message || 'Please check your input and try again.');
+          err.fieldErrors = data.errors || null;
+          throw err;
+        }
       }
-      if (response.status === 400 || response.status === 429) {
-        const err = new Error(data.message || 'Please check your input and try again.');
-        err.fieldErrors = data.errors || null;
+    } catch (err) {
+      if (err.fieldErrors) {
         throw err;
       }
+      // Backend not running -> proceed directly to FormSubmit table email
     }
-  } catch (err) {
-    if (err.fieldErrors) {
-      throw err;
-    }
-    // Backend not running -> proceed directly to FormSubmit table email
   }
 
   // 4. FormSubmit AJAX (exact clean table email delivered to bhorshreyas83@gmail.com)
+  // Note: FormSubmit's free relay can take 30-60s to return HTTP 200, so allow 75s.
   let response;
   try {
     response = await fetchWithTimeout(
@@ -201,7 +208,7 @@ export async function sendContactMessage(payload) {
           _captcha: 'false',
         }),
       },
-      25000
+      75000
     );
   } catch (err) {
     throw new Error(
